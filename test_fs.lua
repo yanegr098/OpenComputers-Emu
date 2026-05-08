@@ -1,0 +1,7 @@
+local fs_address = next(component.list("filesystem"))
+print("FS Address:", fs_address)
+local success, fd = component.invoke(fs_address, "open", "test.txt", "r")
+print("Open success:", success, "FD:", fd)
+local success2, data = component.invoke(fs_address, "read", fd, 100)
+print("Read success:", success2, "Data:", data)
+component.invoke(fs_address, "close", fd)

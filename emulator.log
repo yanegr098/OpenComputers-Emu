@@ -1,0 +1,8 @@
+2026-05-08 16:39:23,358 - OCEmulator - INFO - Executing init.lua
+2026-05-08 16:40:02,030 - OCEmulator - INFO - Executing test_fs.lua
+2026-05-08 16:40:23,986 - OCEmulator - INFO - Executing test_fs.lua
+2026-05-08 16:41:19,325 - OCEmulator - INFO - Executing test_ui.lua
+2026-05-08 16:41:40,113 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 16:41:40,113 - OCEmulator - INFO - Executing test_ui.lua
+2026-05-08 16:54:39,601 - OCEmulator - INFO - Executing test_fs.lua
+2026-05-08 16:54:39,601 - OCEmulator - INFO - No TTY available, running UI in headless mode
