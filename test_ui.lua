@@ -1,5 +1,5 @@
-local gpu_address = next(component.list("gpu"))
-local screen_address = next(component.list("screen"))
+local gpu_address = component.list("gpu")()
+local screen_address = component.list("screen")()
 
 component.invoke(gpu_address, "bind", screen_address)
 component.invoke(gpu_address, "fill", 1, 1, 80, 25, " ")
