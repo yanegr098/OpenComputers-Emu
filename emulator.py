@@ -78,11 +78,17 @@ class OpenComputersEmulator:
 
     def _lua_component_list(self, filter_str=None, exact=False):
         """Lua-facing component.list"""
-        res = self.lua.table()
+        matches = []
         for addr, comp in self.components.items():
             if not filter_str or (exact and comp["type"] == filter_str) or (not exact and filter_str in comp["type"]):
-                res[addr] = comp["type"]
-        return res
+                matches.append((addr, comp["type"]))
+
+        def iterator(*args):
+            if matches:
+                return matches.pop(0)
+            return None
+
+        return iterator
 
     def _lua_component_invoke(self, address, method, *args):
         """Lua-facing component.invoke"""
@@ -164,7 +170,7 @@ if __name__ == "__main__":
     if not os.path.exists(args.script) and args.script == 'init.lua':
         with open('init.lua', 'w') as f:
             f.write("print('Hello from OpenComputers Emulator!')\n")
-            f.write("for k,v in pairs(component.list()) do print(k,v) end\n")
+            f.write("for k,v in component.list() do print(k,v) end\n")
     
 
     # Run Lua execution in a separate thread so curses can run in main thread
