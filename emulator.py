@@ -124,6 +124,53 @@ class OpenComputersEmulator:
             return self.components[address]["type"]
         return None
 
+    def _lua_component_proxy(self, address):
+        """Lua-facing component.proxy"""
+        if address not in self.components:
+            return None
+
+        comp_type = self.components[address]["type"]
+        methods = self.components[address]["methods"]
+
+        proxy = self.lua.table()
+        proxy.address = address
+        proxy.type = comp_type
+
+        def make_method(m_name):
+            def wrapper(*args):
+                res = self._lua_component_invoke(address, m_name, *args)
+                # res is always a tuple from _lua_component_invoke? No!
+                # Wait, _lua_component_invoke returns:
+                # `return True` -> res is True
+                # `return (True, *result)` -> res is tuple
+                # `return True, result` -> res is tuple
+                # `return False, str(e)` -> res is tuple
+
+                # So if res is True:
+                if res is True:
+                    return None
+                if res is False:
+                    return (None, "unknown error")
+
+                if isinstance(res, tuple):
+                    if res[0] is True:
+                        if len(res) == 1:
+                            return None
+                        elif len(res) == 2:
+                            return res[1]
+                        else:
+                            return res[1:]
+                    else:
+                        # res[0] is False, return nil, error
+                        return (None, res[1]) if len(res) > 1 else None
+                return res
+            return wrapper
+
+        for m in methods:
+            proxy[m] = make_method(m)
+
+        return proxy
+
     def setup_environment(self):
         self.start_time = time.time()
         
@@ -143,6 +190,7 @@ class OpenComputersEmulator:
         component_table.invoke = self._lua_component_invoke
         component_table.methods = self._lua_component_methods
         component_table.type = self._lua_component_type
+        component_table.proxy = self._lua_component_proxy
         
         self.lua.globals().computer = computer_table
         self.lua.globals().component = component_table
