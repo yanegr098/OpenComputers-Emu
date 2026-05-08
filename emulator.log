@@ -6,3 +6,19 @@
 2026-05-08 16:41:40,113 - OCEmulator - INFO - Executing test_ui.lua
 2026-05-08 16:54:39,601 - OCEmulator - INFO - Executing test_fs.lua
 2026-05-08 16:54:39,601 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:15:25,727 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:15:25,728 - OCEmulator - INFO - Executing test_proxy_integration.lua
+2026-05-08 20:15:25,729 - OCEmulator - ERROR - Failed to execute file test_proxy_integration.lua: 'bool' object is not subscriptable
+2026-05-08 20:15:25,729 - OCEmulator - ERROR - Execution stopped: 'bool' object is not subscriptable
+2026-05-08 20:16:13,769 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:16:13,769 - OCEmulator - INFO - Executing test_proxy_integration.lua
+2026-05-08 20:19:48,483 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:19:48,483 - OCEmulator - INFO - Executing test_proxy_integration.lua
+2026-05-08 20:20:47,905 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:20:47,905 - OCEmulator - INFO - Executing test_proxy_integration.lua
+2026-05-08 20:21:48,426 - OCEmulator - INFO - Executing test_fs.lua
+2026-05-08 20:21:48,426 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:23:11,310 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:23:11,310 - OCEmulator - INFO - Executing test_proxy_integration.lua
+2026-05-08 20:26:09,878 - OCEmulator - INFO - No TTY available, running UI in headless mode
+2026-05-08 20:26:09,878 - OCEmulator - INFO - Executing test_proxy_integration.lua
